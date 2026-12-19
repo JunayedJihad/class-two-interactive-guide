@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Two — English For Today</title>
+  <!-- Load Google Font: Inter & Noto Sans Bengali for crisp English + Bangla text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --warning: #f59e0b;
+      --radius: 14px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #ffffff;
+      padding: 1.75rem 1.25rem 2.25rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: -1.25rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    /* Navigation Tabs */
+    .tabs-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 0.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 1.5rem;
+      position: sticky;
+      top: 0.75rem;
+      z-index: 20;
+    }
+
+    .tabs-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+    }
+
+    /* Section Card */
+    .section {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* Controls (Search & Toggle Buttons) */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.6rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Audio Speak Button */
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid #c7d2fe;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .speak-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Grid for Word Meanings */
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .word-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .word-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
+      border-color: #cbd5e1;
+    }
+
+    .word-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .word-en {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .word-bn {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: 1.02rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* List Cards (Sentences, Gaps, Translations, Q&A) */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .item-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .item-content {
+      flex: 1 1 260px;
+    }
+
+    .item-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .item-sub {
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    .item-bn {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    /* Fill in the gaps input */
+    .gap-answer-box {
+      display: inline-block;
+      background: var(--success-soft);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .gap-hidden {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .gap-input {
+      width: 140px;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .gap-input.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .gap-input.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+
+    /* Syllabus Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .paragraph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .paragraph-card {
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Hide/Show Answers Switch & Translation Mode Switch */
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .switch-label:hover {
+      border-color: #cbd5e1;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(16px);
+    }
+
+    /* Segmented Toggle for Translation Direction */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.25rem;
+      margin-bottom: 1rem;
+      gap: 0.25rem;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Hide answers by default inside sections until .show-answers is toggled */
+    .section:not(.show-answers) .answer-block {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 0.95rem; }
+      .item-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.85rem;
+        gap: 0.55rem;
+      }
+      .item-content {
+        flex: none;
+        width: 100%;
+      }
+      .word-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .tab-btn { font-size: 0.85rem; padding: 0.55rem 0.8rem; }
+      .item-actions { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>English For Today — Class Two</h1>
+    <p>Interactive Study Guide with Exact Book Answers &amp; Audio Pronunciation</p>
+  </header>
+
+  <main class="container">
+    <!-- Navigation Tabs -->
+    <nav class="tabs-wrapper" aria-label="Study Sections">
+      <button class="tab-btn active" data-tab="syllabus">Syllabus</button>
+      <button class="tab-btn" data-tab="words">1. Word Meaning</button>
+      <button class="tab-btn" data-tab="sentences">2. Make Sentences</button>
+      <button class="tab-btn" data-tab="gaps">3. Fill in the Gaps</button>
+      <button class="tab-btn" data-tab="punctuation">Punctuation</button>
+      <button class="tab-btn" data-tab="translate">4. Translation</button>
+      <button class="tab-btn" data-tab="qa">5. Q &amp; A</button>
+      <button class="tab-btn" data-tab="paragraphs">6. Paragraphs</button>
+    </nav>
+
+    <!-- Syllabus Section -->
+    <section id="syllabus" class="section active">
+      <div class="section-header">
+        <h2>Distribution of Marks</h2>
+        <span class="badge">Full marks: 50 | Time: 1:00 Hour</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Topic</th>
+              <th>Details</th>
+              <th>Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Write the meaning of the given words</td>
+              <td>10 out of 10</td>
+              <td>1×10 = 10</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Make sentences with given words</td>
+              <td>5 out of 5</td>
+              <td>1×5 = 05</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Fill in the gaps / Punctuation and Capitalization</td>
+              <td>5 out of 5 / 5 out of 5</td>
+              <td>1×5 = 05</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Translate into English / Translate into Bangla</td>
+              <td>5 out of 5</td>
+              <td>2×5 = 10</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Answer the following questions</td>
+              <td>5 out of 5</td>
+              <td>2×5 = 10</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Write a short paragraph</td>
+              <td>1 out of 2</td>
+              <td>10×1 = 10</td>
+            </tr>
+            <tr>
+              <td colspan="3" style="text-align:right; font-weight:800;">Total</td>
+              <td style="font-weight:800;">50</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 1. Word Meaning -->
+    <section id="words" class="section">
+      <div class="section-header">
+        <h2>1. Word Meaning</h2>
+        <div class="header-actions">
+          <label class="switch-label">
+            <span>Show Answers</span>
+            <span class="switch">
+              <input type="checkbox" class="answer-toggle" data-target="words" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <span class="badge" id="wordCount">0 words</span>
+        </div>
+      </div>
+      <div class="word-grid" id="wordGrid"></div>
+    </section>
+
+    <!-- 2. Make Sentences -->
+    <section id="sentences" class="section">
+      <div class="section-header">
+        <h2>2. Make Sentences</h2>
+        <div class="header-actions">
+          <label class="switch-label">
+            <span>Show Answers</span>
+            <span class="switch">
+              <input type="checkbox" class="answer-toggle" data-target="sentences" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <span class="badge" id="sentenceCount">0 items</span>
+        </div>
+      </div>
+      <div class="item-list" id="sentenceList"></div>
+    </section>
+
+    <!-- 3. Fill in the Gaps -->
+    <section id="gaps" class="section">
+      <div class="section-header">
+        <h2>3. Fill in the Gaps</h2>
+        <div class="header-actions">
+          <label class="switch-label">
+            <span>Show Answers</span>
+            <span class="switch">
+              <input type="checkbox" class="answer-toggle" data-target="gaps" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <span class="badge">55 Questions</span>
+        </div>
+      </div>
+      <div class="item-list" id="gapList"></div>
+    </section>
+
+    <!-- Punctuation & Capitalization -->
+    <section id="punctuation" class="section">
+      <div class="section-header">
+        <h2>Punctuation &amp; Capitalization</h2>
+        <div class="header-actions">
+          <label class="switch-label">
+            <span>Show Answers</span>
+            <span class="switch">
+              <input type="checkbox" class="answer-toggle" data-target="punctuation" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <span class="badge">60 Sentences</span>
+        </div>
+      </div>
+      <div class="item-list" id="puncList"></div>
+    </section>
+
+    <!-- 4. Translation (Combined Eng <-> Ban) -->
+    <section id="translate" class="section">
+      <div class="section-header">
+        <h2 id="transTitle">4. Translate into Bangla (English → Bangla)</h2>
+        <div class="header-actions">
+          <label class="switch-label">
+            <span>Show Answers</span>
+            <span class="switch">
+              <input type="checkbox" class="answer-toggle" data-target="translate" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <span class="badge">69 Sentences</span>
+        </div>
+      </div>
+      <div class="mode-switch" role="tablist" aria-label="Translation Direction">
+        <button class="mode-btn active" data-mode="en2bn">Eng → Ban</button>
+        <button class="mode-btn" data-mode="bn2en">Ban → Eng</button>
+      </div>
+      <div class="item-list" id="transList"></div>
+      <div class="item-list" id="transEnList" style="display:none;"></div>
+    </section>
+
+    <!-- 5. Answer to the following questions -->
+    <section id="qa" class="section">
+      <div class="section-header">
+        <h2>5. Answer to the following questions</h2>
+        <div class="header-actions">
+          <label class="switch-label">
+            <span>Show Answers</span>
+            <span class="switch">
+              <input type="checkbox" class="answer-toggle" data-target="qa" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <span class="badge">36 Questions</span>
+        </div>
+      </div>
+      <div class="item-list" id="qaList"></div>
+    </section>
+
+    <!-- 6. Paragraphs -->
+    <section id="paragraphs" class="section">
+      <div class="section-header">
+        <h2>6. Paragraph Topics</h2>
+        <span class="badge">4 Topics</span>
+      </div>
+      <div class="paragraph-grid">
+        <div class="paragraph-card">(a) Myself</div>
+        <div class="paragraph-card">(b) My mother</div>
+        <div class="paragraph-card">(c) My father</div>
+        <div class="paragraph-card">(d) My family</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // TAB NAVIGATION, ANSWER TOGGLES & TRANSLATION SWITCH
+    // =========================================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Show/Hide Answers switch per tab (hidden by default)
+    document.querySelectorAll('.answer-toggle').forEach(toggle => {
+      toggle.addEventListener('change', () => {
+        const target = document.getElementById(toggle.dataset.target);
+        if (target) {
+          target.classList.toggle('show-answers', toggle.checked);
+        }
+      });
+    });
+
+    // Switch between English -> Bangla and Bangla -> English inside tab 4
+    const modeBtns = document.querySelectorAll('.mode-btn');
+    const transTitle = document.getElementById('transTitle');
+    const transListEl = document.getElementById('transList');
+    const transEnListEl = document.getElementById('transEnList');
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const isBnToEn = btn.dataset.mode === 'bn2en';
+        transTitle.textContent = isBnToEn
+          ? '4. Translate into English (Bangla → English)'
+          : '4. Translate into Bangla (English → Bangla)';
+        transListEl.style.display = isBnToEn ? 'none' : 'flex';
+        transEnListEl.style.display = isBnToEn ? 'flex' : 'none';
+      });
+    });
+
+    // =========================================================================
+    // HELPERS: ESCAPE & CROSS-BROWSER TEXT-TO-SPEECH
+    // =========================================================================
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    let availableVoices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text, lang = 'en-US') {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech not supported in this browser.');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = 0.9;
+        if (!availableVoices.length) availableVoices = window.speechSynthesis.getVoices() || [];
+        const match = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+        if (match) utter.voice = match;
+        utter.onerror = () => showToast('Could not play audio.');
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('Audio playback error.');
+      }
+    }
+
+    // =========================================================================
+    // DATA FROM CLASS TWO "ENGLISH FOR TODAY" IMAGES
+    // =========================================================================
+    const wordsData = [
+      // Page 16
+      ['Greeting', 'শুভেচ্ছা'], ['Good', 'ভালো'], ['Morning', 'সকাল'], ['What', 'কী'],
+      ['Your', 'তোমার'], ['Name', 'নাম'], ['Please', 'দয়া করে'], ['Thank', 'ধন্যবাদ'],
+      ['Where', 'কোথায়'], ['Crow', 'কাক'], ['Deer', 'হরিণ'], ['Ear', 'কান'],
+      ['Frog', 'ব্যাঙ'], ['Garlic', 'রসুন'], ['Honey', 'মধু'], ['Island', 'দ্বীপ'],
+      ['Lotus', 'পদ্ম'], ['Net', 'জাল'], ['Kite', 'ঘুড়ি'], ['Owl', 'পেঁচা'],
+      ['Pen', 'কলম'], ['Quilt', 'লেপ'], ['Robot', 'রোবট'], ['Old', 'বয়স'],
+      ['Class', 'শ্রেণি'], ['But', 'কিন্তু'], ['Now', 'এখন'], ['Really', 'সত্যিই'],
+      ['Again', 'আবার'], ['Bye', 'বিদায়'], ['Ant', 'পিঁপড়া'], ['Boat', 'নৌকা'],
+      ['Sit', 'বসা'], ['Stand', 'দাঁড়ানো'], ['Clean', 'পরিষ্কার করা'], ['Clap', 'হাত তালি দেওয়া'],
+      ['Quiet', 'শান্ত'], ['Dialogue', 'সংলাপ'], ['Carefully', 'মনোযোগ সহকারে'], ['Show', 'দেখানো'],
+      ['Sure', 'নিশ্চয়ই'], ['Front', 'সামনে'], ['Draw', 'আঁকা'], ['Job', 'কাজ'],
+      ['Welcome', 'স্বাগতম'], ['Possible', 'সম্ভব'], ['Instruction', 'নির্দেশনা'],
+      // Page 17
+      ['Jute', 'পাট'], ['Hen', 'মুরগি'], ['Goat', 'ছাগল'], ['Fish', 'মাছ'],
+      ['Insects', 'পোকামাকড়'], ['Do', 'করা'], ['Live', 'বাস করা'], ['Near', 'কাছে'],
+      ['Town', 'শহর'], ['About', 'সম্বন্ধে'], ['Today', 'আজ'], ['Fine', 'ভালো'],
+      ['Great', 'মহান'], ['How', 'কেমন'], ['Kitten', 'বিড়াল ছানা'], ['Ladder', 'মই'],
+      ['Monkey', 'বানর'], ['Nest', 'পাখির বাসা'], ['Sunday', 'রবিবার'], ['Monday', 'সোমবার'],
+      ['Tuesday', 'মঙ্গলবার'], ['Wednesday', 'বুধবার'], ['Thursday', 'বৃহস্পতিবার'], ['Friday', 'শুক্রবার'],
+      ['Week', 'সপ্তাহ'], ['Listen', 'শোনা'], ['Say', 'বলা'], ['Calendar', 'বর্ষপঞ্জি'],
+      ['Row', 'সারি'], ['Next', 'পরে'], ['Around', 'চারপাশে'],
+      ['Star', 'তারা'], ['Rat', 'ইঁদুর'], ['Sun', 'সূর্য'], ['Queen', 'রানী'],
+      ['Uniform', 'নির্দিষ্ট পোশাক'], ['Vase', 'ফুলদানি'], ['Whale', 'তিমি'], ['X-ray', 'রঞ্জনরশ্মি'],
+      ['Yoke', 'জোয়াল'], ['Zebra', 'জেব্রা'], ['Guess', 'অনুমান করা'], ['Command', 'আদেশ'],
+      ['Each', 'প্রত্যেক'], ['Pairs', 'জোড়ায় জোড়ায়'], ['Repeat', 'পুনরায় কোনো কিছু করা বা বলা'],
+      ['Raise', 'তোলা'], ['Close', 'বন্ধ করা'], ['Bird', 'পাখি'], ['Enjoy', 'উপভোগ করা'],
+      ['Rhyme', 'ছড়া'], ['Instead', 'পরিবর্তে'], ['Begin', 'শুরু করা'], ['Twitter', 'কিচিরমিচির করা'],
+      ['Hopped', 'একপায়ে লাফানো'], ['Dance', 'নাচা'], ['Branch', 'গাছের ডাল'], ['Happily', 'আনন্দচিত্তে'],
+      ['Mat', 'মাদুর'], ['Sound', 'ধ্বনি'], ['Initial', 'প্রাথমিক'], ['Group', 'দল'],
+      ['Straight', 'সোজা/ সরল'], ['Below', 'নিচে'], ['Flower', 'ফুল'], ['Colour', 'রং করা'],
+      ['Green', 'সবুজ'], ['Red', 'লাল'], ['Classroom', 'শ্রেণিকক্ষ'], ['Rule', 'নিয়ম'],
+      ['Aloud', 'উচ্চঃস্বরে'], ['Prepare', 'প্রস্তুত হওয়া'], ['Speak', 'কথা বলা'], ['Kind', 'দয়ালু'],
+      ['Help', 'সাহায্য করা'], ['Display', 'প্রদর্শন করা'], ['Care', 'যত্ন'], ['Wait', 'অপেক্ষা করা'],
+      ['Exercise', 'অনুশীলন'], ['Drive', 'চালানো'], ['Along', 'বরাবর'], ['Various', 'বিভিন্ন'],
+      ['Imaginary', 'কাল্পনিক'], ['Signal', 'সংকেত'], ['Myself', 'আমি নিজে'], ['See', 'দেখা'],
+      ['Everyday', 'প্রতিদিন'], ['Evening', 'সন্ধ্যাবেলা'], ['Like', 'পছন্দ করা'], ['Age', 'বয়স'],
+      ['Homework', 'বাড়ির কাজ'], ['Piure', 'ছবি'],
+      // Page 18
+      ['After', 'পরে'], ['Different', 'বিভিন্ন'], ['Write', 'লেখা'], ['Cake', 'পিঠা'],
+      ['Following', 'নিচের'], ['Against', 'বিরুদ্ধে'], ['Pair', 'জোড়া'], ['Shop', 'দোকান'],
+      ['Make', 'তৈরি করা'], ['Flag', 'পতাকা'], ['Map', 'মানচিত্র'], ['Bell', 'ঘণ্টা'],
+      ['Road', 'রাস্তা'], ['Yellow', 'হলুদ'], ['Violet', 'বেগুনি'], ['Blue', 'নীল'],
+      ['Orange', 'কমলা'], ['Tall', 'লম্বা'], ['Short', 'খাটো'], ['Big', 'বড়'],
+      ['Fat', 'মোটা'], ['Thin', 'পাতলা/ চিকন'], ['Trun', 'পালা'], ['Story', 'গল্প'],
+      ['Seed', 'বীজ'], ['Plant', 'চারাগাছ'], ['Soil', 'মাটি'],
+      ['Individually', 'এককভাবে'], ['Indigo', 'গাঢ় নীল'], ['Rainbow', 'রংধনু'], ['Know', 'জানা'],
+      ['Raindrop', 'বৃষ্টির ফোঁটা'], ['Sunlight', 'সূর্যকিরণ'], ['Bright', 'উজ্জ্বল'], ['Recite', 'আবৃত্তি করা'],
+      ['Grand clock', 'বড় ঘড়ি'], ['Shape', 'আকৃতি'], ['Circle', 'বৃত্ত'], ['Square', 'বর্গ'],
+      ['Triangle', 'ত্রিভুজ'], ['Rectangle', 'আয়ত'], ['Under', 'নিচে'], ['Notice', 'লক্ষ করা'],
+      ['Small', 'ছোটো'], ['Sign', 'সংকেত'], ['Cow', 'গাভি'], ['Stop', 'থামা'],
+      ['Light', 'আলো'], ['Mean', 'অর্থ'], ['Summer', 'গ্রীষ্মকাল'], ['Suddenly', 'হঠাৎ'],
+      ['Nearby', 'নিকটবর্তী'], ['Quickly', 'তাড়াতাড়ি'], ['Down', 'নীচে'],
+      ['Health', 'স্বাস্থ্য'], ['Worker', 'কর্মী'], ['Monitor', 'তত্ত্বাবধান করা'], ['Village', 'গ্রাম'],
+      ['Farmer', 'কৃষক'], ['People', 'লোকজন'], ['Cook', 'রান্নাকরা'], ['Together', 'একত্রে'],
+      ['Parents', 'পিতামাতা'], ['Domestic', 'গৃহপালিত'], ['Grandpa', 'দাদা'], ['Grandma', 'দাদি'],
+      ['Uncle', 'চাচা'], ['Aunt', 'চাচি'], ['Spend', 'ব্যয় করা'], ['Tiger', 'বাঘ'],
+      ['Parrot', 'তোতা পাখি'], ['Doghouse', 'কুকুর রাখার ঘর'], ['Brave', 'সাহসী'], ['Dead', 'মৃত'],
+      ['Cowshed', 'গোয়ালঘর'], ['Lair', 'গুহা'], ['Forest', 'বন'], ['Hole', 'গর্ত'],
+      ['Meat', 'মাংস'], ['Grass', 'ঘাস'], ['Grains', 'খাদ্যশস্য'], ['Stone', 'পাথর'],
+      // Page 19 top
+      ['Cowdung', 'গরুর গোবর'], ['Tired', 'ক্লান্ত'], ['Edge', 'কিনারা'], ['Beak', 'ঠোঁট'],
+      ['Pond', 'পুকুর'], ['Cruel', 'নিষ্ঠুর'], ['Inside', 'ভিতরে']
+    ];
+
+    const sentencesData = [
+      // Page 19
+      ['Please', 'Please, help me.'],
+      ['Today', 'How are you today?'],
+      ['How', 'How old are you?'],
+      ['Again', 'See you again.'],
+      ['Raise', 'Raise your hand.'],
+      ['Clean', 'Clean the board.'],
+      ['Close', 'Close your book.'],
+      ['Come', 'Come here.'],
+      ['Clap', 'Clap your hands.'],
+      ['Open', 'Open your book.'],
+      ['Prepare', 'Prepare for class.'],
+      ['Listen', 'Listen to others.'],
+      ['Tall', 'It is a tall tree.'],
+      ['Week', 'Seven days make a week.'],
+      ['Look', 'Look at the calendar.'],
+      ['Calendar', 'Look at the calendar.'],
+      ['See', 'I can see.'],
+      ['Again', 'I will come again.'],
+      ['Around', 'Run around the field.'],
+      ['Sunday', 'Today is Sunday.'],
+      ['Monday', 'Today is Monday.'],
+      ['Wednesday', 'Today is Wednesday.'],
+      ['Thursday', 'Today is Thursday.'],
+      ['Friday', 'Today is Friday.'],
+      ['Saturday', 'Today is Saturday.'],
+      ['Yesterday', 'Yesaterday was Saturday.'],
+      ['Tomorrow', 'Tomorrow will be Monday.'],
+      // Page 20
+      ['Seed', 'Rima waters the seed.'],
+      ['Soil', 'Put the seed into the soil.'],
+      ['Plant', 'It is a plant.'],
+      ['Branch', 'The branch is thin.'],
+      ['Mat', 'I sit on a mat.'],
+      ['Man', 'He is a man.'],
+      ['Cake', 'The cake is very nice.'],
+      ['Van', 'This is a van.'],
+      ['Road', 'Car runs on the road.'],
+      ['Red, Green, Yellow, Violet, Blue, Orange, Indigo (নমুনাঃ Red)', 'This colour is red.'],
+      ['Shape', 'This shape is square.'],
+      ['Circle, Square, Triangle, Rectangel (নমুনাঃ Circle)', 'This shape is circle.'],
+      ['Tall, Short, Big, Small, Fat, Thin (নমুনাঃ Tall)', 'It is tall.'],
+      ['Cow', 'It is a fat cow.'],
+      ['Go', 'I go to school.'],
+      ['Stop', 'Stop writing.'],
+      ['Wait', 'Wait for me.'],
+      ['Myself', 'I read myself.'],
+      ['Name', 'My name is Rana.'],
+      ['Student', 'I am a student.'],
+      ['Everyday', 'I play everyday.'],
+      ['Homework', 'I do my homework.'],
+      ['Colour', 'I can colour the picture.'],
+      ['Picture', 'The picture is nice.'],
+      ['Draw', 'I can draw.'],
+      ['Motorbike', 'She rides a motorbike.'],
+      ['Love', 'I love my mother.'],
+      ['Farmer', 'He is a farmer.'],
+      // Page 21
+      ['Animals', 'I like animals.'],
+      ['Cook', 'My mother cooks food.'],
+      ['Parents', 'I love my parents.'],
+      ['Together', 'We play together.'],
+      ['Doghouse', 'A dog lives in a doghouse.'],
+      ['Cowshed', 'A cow lives in a cowshed.'],
+      ['Parrot', 'The parrot is nice.'],
+      ['Forest', 'A deer lives in a forest.'],
+      ['Meal', 'I like meal.'],
+      ['Domestic', 'A cow is a domestic animal.'],
+      ['Summer', 'It is a hot summer day.'],
+      ['Drink', 'I drink water.'],
+      ['Stone', 'The stone is hard.'],
+      ['Brave', 'I am brave.'],
+      ['Death', 'The fish is death.']
+    ];
+
+    const gapsData = [
+      [1, 'It is ---------- ass.', 'an'],
+      [2, 'The crow is ----- ugly bird.', 'an'],
+      [3, '----- earth is round.', 'The'],
+      [4, '------ sun is hot.', 'The'],
+      [5, 'The sky is ------.', 'blue'],
+      [6, 'He is ----- old man.', 'an'],
+      [7, '----- it a tree?', 'Is'],
+      [8, 'That is ------ man.', 'a'],
+      [9, 'I am ----- years old.', 'নিজের বয়স'],
+      [10, 'I am in class --------.', 'two'],
+      [11, '------ is a good girl.', 'She'],
+      [12, '------ are students.', 'We'],
+      [13, '------ are farmers.', 'They'],
+      [14, 'He ----- a doctor.', 'is'],
+      [15, 'You ----- not a boy.', 'are'],
+      [16, '---------- your hand.', 'Raise'],
+      [17, 'Sit -------.', 'down'],
+      [18, '-------- up.', 'Stand'],
+      [19, 'Clean the ---------.', 'board'],
+      [20, 'Be ---------.', 'quiet'],
+      [21, 'Close ------ book.', 'your'],
+      [22, 'Come --------.', 'here'],
+      [23, '----------- your name.', 'Write'],
+      [24, 'Clap ------ hands.', 'your'],
+      [25, '------- your book.', 'Open'],
+      [26, 'Come ------ time.', 'on'],
+      [27, '------- for class.', 'Prepare'],
+      [28, '------- to others.', 'Listen'],
+      [29, 'Raise hand to ---------.', 'speak'],
+      [30, '---- many days are there in a week?', 'How'],
+      [31, 'What day is -----?', 'today'],
+      [32, 'What day ----- after Moday?', 'comes'],
+      [33, '----- day comes after Tuesday?', 'What'],
+      [34, 'The ----- is violet.', 'balloon'],
+      [35, 'The carrot is --------.', 'orange'],
+      [36, 'The banana is--------.', 'yellow'],
+      [37, 'The kite ---- indigo.', 'is'],
+      [38, 'This ----- is red.', 'colour'],
+      [39, '----- colour is blue.', 'This'],
+      [40, 'Seven colours make a --------.', 'rainbow'],
+      [41, "It's a ------ cow.", 'fat'],
+      [42, "It's ----- thin cow.", 'a'],
+      [43, '----- it a cow?', 'Is'],
+      [44, "Now, it's my -------.", 'turn'],
+      [45, 'What ------- you say?', 'do'],
+      [46, 'What do ------ mean?', 'you'],
+      [47, 'Green light says ------.', 'go'],
+      [48, '----- light says stop.', 'Red'],
+      [49, 'Yellow light says ------.', 'wait'],
+      [50, 'My ----- is Mita.', 'name'],
+      [51, 'I am seven ------- old.', 'years'],
+      [52, '---- am a student.', 'I'],
+      [53, 'I go to ------ everyday.', 'school'],
+      [54, 'I ------ a brother.', 'have'],
+      [55, 'I love to ------ with him.', 'play']
+    ];
+
+    const punctuationData = [
+      [1, 'i live near the town hall', 'I live near the Town Hall.'],
+      [2, 'how are you today?', 'How are you today?'],
+      [3, 'i have a class now', 'I have a class now.'],
+      [4, 'see you again', 'See you again.'],
+      [5, 'the rose is a nice flower', 'The rose is a nice flower.'],
+      [6, 'the moon is nice', 'The moon is nice.'],
+      [7, 'the earth is round', 'The earth is round.'],
+      [8, 'he is a player', 'He is a player.'],
+      [9, 'raise your hand', 'Raise your hand.'],
+      [10, 'close your book', 'Close your book.'],
+      [11, 'write your name', 'Write your name.'],
+      [12, 'prepare for class', 'Prepare for class.'],
+      [13, 'listen to others', 'Listen to others.'],
+      [14, 'clap your hands', 'Clap your hands.'],
+      [15, 'raise hand to speak', 'Raise hand to speak.'],
+      [16, 'how many days are there in a week', 'How many days are there in a week?'],
+      [17, 'what day is today', 'What day is today?'],
+      [18, 'what day comes after monday', 'What day comes after Monday?'],
+      [19, 'what day comes after tuesday', 'What day comes after Tuesday?'],
+      [20, "on sunday rima's father gives her a seed", "On Sunday, Rima's father gives her a seed."],
+      [21, 'on monday rima puts soil in a pot', 'On Monday, Rima puts soil in a pot.'],
+      [22, 'she then puts the seed into the soil', 'She then puts the seed into the soil.'],
+      [23, 'rima waters the seed on tuesday', 'Rima waters the seed on Tuesday.'],
+      [24, 'on wednesday rima puts the pot in the sun', 'On Wednesday, Rima puts the pot in the sun.'],
+      [25, 'rima waters the seed again on thursday', 'Rima waters the seed again on Thursday.'],
+      [26, 'on friday rima waits', 'On Friday, Rima waits.'],
+      [27, 'on saturday rima sees something in the pot', 'On Saturday, Rima sees something in the pot.'],
+      [28, 'its a small plant with two leaves!', "It's a small plant with two leaves!"],
+      [29, 'the balloon is violet', 'The balloon is violet.'],
+      [30, 'the carrot is orange', 'The carrot is orange.'],
+      [31, 'the banana is yellow', 'The banana is yellow.'],
+      [32, 'the kite is indigo', 'The kite is indigo.'],
+      [33, 'this colour is red', 'This colour is red.'],
+      [34, 'this colour is blue', 'This colour is blue.'],
+      [35, 'this colour is green', 'This colour is green.'],
+      [36, 'this colour is orange', 'This colour is orange.'],
+      [37, 'this colour is yellow', 'This colour is yellow.'],
+      [38, 'this colour is indigo', 'This colour is indigo.'],
+      [39, 'this colour is violet', 'This colour is violet.'],
+      [40, 'seven colours make a rainbow', 'Seven colours make a rainbow.'],
+      [41, 'its a fat cow', "It's a fat cow."],
+      [42, 'its a thin cow', "It's a thin cow."],
+      [43, 'what is it .', 'What is it?'],
+      [44, 'is it a cow', 'Is it a cow?'],
+      [45, 'yes it is its fat', "Yes, it is. It's fat."],
+      [46, 'now its my turn', "Now, it's my turn."],
+      [47, 'what do you say', 'What do you say?'],
+      [48, 'what do you mean', 'What do you mean?'],
+      [49, 'green light says go', 'Green light says go.'],
+      [50, 'red light says stop', 'Red light says stop.'],
+      [51, 'yellow light says wait', 'Yellow light says wait.'],
+      [52, 'my name is mita', 'My name is Mita.'],
+      [53, 'i am seven years old', 'I am seven years old.'],
+      [54, 'i am a student', 'I am a student.'],
+      [55, 'i am in class 2', 'I am in class 2.'],
+      [56, 'i go to school everyday', 'I go to school everyday.'],
+      [57, 'i do my homework in the evening', 'I do my homework in the evening.'],
+      [58, 'i like to draw pictures and colour them', 'I like to draw pictures and colour them.'],
+      [59, 'i have a brother', 'I have a brother.'],
+      [60, 'i love to play with him.', 'I love to play with him.']
+    ];
+
+    const translateData = [
+      [1, "What's your name, please?", 'দয়া করে বলো, তোমার নাম কী?'],
+      [2, 'I live near the Town Hall.', 'আমি টাউন হলের কাছে থাকি।'],
+      [3, "Oh, that's quite far away.", 'ওহ, ওটা তো বেশ দূরে।'],
+      [4, 'How are you today?', 'আজ তুমি কেমন আছো?'],
+      [5, 'I am good. And you?', 'আমি ভালো আছি। আর তুমি কেমন আছো?'],
+      [6, 'I am fine. Thank you.', 'আমি ভালো আছি। তোমাকে ধন্যবাদ।'],
+      [7, 'How old are you?', 'তোমার বয়স কত?'],
+      [8, 'I am eight. How about you?', 'আমার বয়স আট বছর। তোমার বয়স কত?'],
+      [9, 'I have a class now.', 'এখন আমার একটি ক্লাস আছে।'],
+      [10, 'I think I have to go now.', 'আমার মনে হয় আমাকে এখন যেতে হবে।'],
+      [11, 'See you again.', 'আবার দেখা হবে।'],
+      [12, 'Raise your hand.', 'তোমার হাত তোলো।'],
+      [13, 'Sit down.', 'বসে পড়ো।'],
+      [14, 'Stand up.', 'উঠে দাঁড়াও।'],
+      [15, 'Clean the board.', 'বোর্ডটি পরিষ্কার করো।'],
+      [16, 'Be quiet.', 'শান্ত থাকো।'],
+      [17, 'Close your book.', 'তোমার বই বন্ধ করো।'],
+      [18, 'Come here.', 'এখানে এসো।'],
+      [19, 'Write your name.', 'তোমার নাম লেখো।'],
+      [20, 'Clap your hands.', 'হাত তালি দাও।'],
+      [21, 'Open your book.', 'তোমার বই খোলো।'],
+      [22, 'Come on time.', 'সময়মতো এসো।'],
+      [23, 'Prepare for class.', 'ক্লাসের জন্য প্রস্তুত হও।'],
+      [24, 'Listen to others.', 'অন্যদের কথা শোনো।'],
+      [25, 'Raise hand to speak.', 'কথা বলার জন্য হাত তোলো।'],
+      [26, 'How many days are there in a week?', 'এক সপ্তাহে কত দিন?'],
+      [27, 'What day is today?', 'আজ কী বার?'],
+      [28, 'What day comes after Monday?', 'সোমবারের পর কোন দিন আসে?'],
+      [29, 'What day comes after Tuesday?', 'মঙ্গলবারের পর কোন দিন আসে?'],
+      [30, "On Sunday, Rima's father gives her a seed.", 'রবিবারে, রিমার বাবা তাকে একটি বীজ দেন।'],
+      [31, 'On Monday, Rima puts soil in a pot.', 'সোমবারে, রিমা একটি টবে মাটি রাখে।'],
+      [32, 'She then puts the seed into the soil.', 'তারপর সে মাটিতে বীজটি রোপণ করে।'],
+      [33, 'Rima waters the seed on Tuesday.', 'মঙ্গলবারে রিমা বীজটিতে পানি দেয়।'],
+      [34, 'On Wednesday, Rima puts the pot in the sun.', 'বুধবারে, রিমা টবটি রোদে রাখে।'],
+      [35, 'Rima waters the seed again on Thursday.', 'রিমা বৃহস্পতিবারে বীজটিতে পুনরায় পানি দেয়।'],
+      [36, 'On Friday, Rima waits.', 'শুক্রবারে, রিমা অপেক্ষা করে।'],
+      [37, 'On Saturday, Rima sees something in the pot.', 'শনিবারে, রিমা টবটিতে কিছু একটা দেখতে পায়।'],
+      [38, "It's a small plant with two leaves!", 'দুটি পাতাসহ এটি একটি ছোট চারাগাছ!'],
+      [39, 'The balloon is violet.', 'বেলুনটি বেগুনি।'],
+      [40, 'The carrot is orange.', 'গাজরটি কমলা।'],
+      [41, 'The banana is yellow.', 'কলাটি হলুদ।'],
+      [42, 'The kite is indigo.', 'ঘুড়িটি গাঢ় নীল।'],
+      [43, 'This colour is red.', 'এই রং লাল।'],
+      [44, 'This colour is blue.', 'এই রং নীল।'],
+      [45, 'This colour is green.', 'এই রং সবুজ।'],
+      [46, 'This colour is orange.', 'এই রং কমলা।'],
+      [47, 'This colour is yellow.', 'এই রং হলুদ।'],
+      [48, 'This colour is indigo.', 'এই রং গাঢ় নীল।'],
+      [49, 'This colour is violet.', 'এই রং বেগুনি।'],
+      [50, 'Seven colours make a rainbow.', 'সাতটি রঙে হয় রংধনু।'],
+      [51, "It's a fat cow.", 'এটি একটি মোটা গরু।'],
+      [52, "It's a thin cow.", 'এটি একটি চিকন গরু।'],
+      [53, 'What is it?', 'এটি কী?'],
+      [54, 'Is it a cow?', 'এটি কি একটি গরু?'],
+      [55, "Now, it's my turn.", 'এখন, আমার পালা।'],
+      [56, 'What do you say?', 'তুমি কী বলো?'],
+      [57, 'What do you mean?', 'তুমি কী বোঝাও?'],
+      [58, 'Green light says go.', 'সবুজ বাতি বলে যাও।'],
+      [59, 'Red light says stop.', 'লাল বাতি বলে থামো।'],
+      [60, 'Yellow light says wait.', 'হলুদ বাতি বলে অপেক্ষা করো।'],
+      [61, 'My name is Mita.', 'আমার নাম মিতা।'],
+      [62, 'I am seven years old.', 'আমার বয়স সাত বছর।'],
+      [63, 'I am a student.', 'আমি একজন ছাত্রী।'],
+      [64, 'I am in class 2.', 'আমি দ্বিতীয় শ্রেণিতে পড়ি।'],
+      [65, 'I go to school everyday.', 'আমি প্রতিদিন স্কুলে যাই।'],
+      [66, 'I do my homework in the evening.', 'আমি সন্ধ্যায় আমার বাড়ির কাজ করি।'],
+      [67, 'I like to draw pictures and colour them.', 'আমি ছবি আঁকতে ও সেগুলো রং করতে পছন্দ করি।'],
+      [68, 'I have a brother.', 'আমার একটি ভাই আছে।'],
+      [69, 'I love to play with him.', 'আমি তার সাথে খেলতে ভালোবাসি।']
+    ];
+
+    const qaData = [
+      [1, 'What is your name?', 'My name is --------.', 'তোমার নাম কী?', 'আমার নাম --------।'],
+      [2, 'How old are you?', 'I am eight.', 'তোমার বয়স কত?', 'আমার বয়স আট বছর।'],
+      [3, 'How are you today?', 'I am good today.', 'আজ তুমি কেমন আছো?', 'আমি আজ ভালো আছি।'],
+      [4, 'Where do you live?', 'I live in --------.', 'তুমি কোথায় থাকো?', 'আমি -------- এ থাকি।'],
+      [5, 'How is the crow?', 'The crow is an ugly bird.', 'কাক কেমন পাখি?', 'কাক একটি কুৎসিত পাখি।'],
+      [6, 'How is the sun?', 'The sun is hot.', 'সূর্য কেমন?', 'সূর্য গরম।'],
+      [7, 'How is the earth?', 'The earth is round.', 'পৃথিবী কেমন?', 'পৃথিবী গোল।'],
+      [8, 'How is the sky?', 'The sky is blue.', 'আকাশ কেমন?', 'আকাশ নীল।'],
+      [9, 'When do you get up?', 'I get up early in the morning.', 'তুমি কখন ঘুম থেকে ওঠো?', 'আমি খুব সকালে ঘুম থেকে উঠি।'],
+      [10, 'When do you play?', 'I play in the afternoon.', 'তুমি কখন খেলো?', 'আমি বিকেলে খেলি।'],
+      [11, 'Do you like guava?', "Yes, I do/ No, I don't.", 'তুমি কি পেয়ারা পছন্দ করো?', 'হ্যাঁ, আমি করি / না, আমি করি না।'],
+      [12, 'Do you like mango?', 'Yes I like.', 'তুমি কি আম পছন্দ করো?', 'হ্যাঁ, আমি পছন্দ করি।'],
+      [13, 'Do you like orange?', "No, I don't.", 'তুমি কি কমলা পছন্দ করো?', 'না, আমি পছন্দ করি না।'],
+      [14, 'How many days are there in a week?', 'There are seven days in a week.', 'এক সপ্তাহে কত দিন?', 'এক সপ্তাহে সাত দিন।'],
+      [15, 'What day is today?', 'It is --------. (যে দিন প্রশ্ন করা হয় সেদিন হবে)', 'আজ কী বার?', 'আজ --------।'],
+      [16, 'What day comes after Monday?', 'Tuesday comes after Monday. (প্রতিটি বারের পরের দিন Practice করতে হবে)', 'সোমবারের পর কোন দিন আসে?', 'সোমবারের পর মঙ্গলবার আসে।'],
+      [17, 'What was in the nest on Sunday?', 'There were two eggs in the nest on Sunday.', 'রবিবারে পাখির বাসায় কী ছিল?', 'রবিবারে পাখির বাসায় দুটি ডিম ছিল।'],
+      [18, 'When did the two birds come out of the eggs?', 'The two birds came out of the eggs on Monday.', 'পাখি দুটি কখন ডিম থেকে বের হলো?', 'পাখি দুটি সোমবারে ডিম থেকে বের হলো।'],
+      [19, 'What did the birds do on Thursday?', 'On Thursday, the birds sat on a branch.', 'বৃহস্পতিবারে পাখিগুলো কী করল?', 'বৃহস্পতিবারে পাখিগুলো একটি ডালে বসেছিল।'],
+      [20, 'When did the birds fly away?', 'The birds flew away on Saturday.', 'পাখিগুলো কখন উড়ে গেল?', 'পাখিগুলো শনিবারে উড়ে গেল।'],
+      [21, 'Which sign tells a car to stop?', 'Red light tells a car to stop.', 'কোন সংকেত গাড়িকে থামতে বলে?', 'লাল বাতি গাড়িকে থামতে বলে।'],
+      [22, 'Which sign tells a car to wait?', 'Yellow light tells a car to wait.', 'কোন সংকেত গাড়িকে অপেক্ষা করতে বলে?', 'হলুদ বাতি গাড়িকে অপেক্ষা করতে বলে।'],
+      [23, 'Which sign tells a car to go?', 'Green light tells a car to go.', 'কোন সংকেত গাড়িকে যেতে বলে?', 'সবুজ বাতি গাড়িকে যেতে বলে।'],
+      [24, 'Who is Mita?', 'Mita is a student.', 'মিতা কে?', 'মিতা একজন ছাত্রী।'],
+      [25, 'Which class are you in?', 'I am in class two.', 'তুমি কোন শ্রেণিতে পড়ো?', 'আমি দ্বিতীয় শ্রেণিতে পড়ি।'],
+      [26, 'When do you do your homework?', 'I do my homework in the evening.', 'তুমি কখন তোমার বাড়ির কাজ করো?', 'আমি সন্ধ্যায় আমার বাড়ির কাজ করি।'],
+      [27, 'What do you like to do?', 'I like to draw pictures and colour them.', 'তুমি কী করতে পছন্দ করো?', 'আমি ছবি আঁকতে ও সেগুলো রং করতে পছন্দ করি।'],
+      [28, 'Who do you play with?', 'I play with my younger sister.', 'তুমি কার সাথে খেলো?', 'আমি আমার ছোট বোনের সাথে খেলি।'],
+      [29, "Who is Mita's mother?", "Rahela Khatun is Mita's mother.", 'মিতার মা কে?', 'রাহেলা খাতুন মিতার মা।'],
+      [30, "What's your mother's name?", "My mother's name is (student's mother's name).", 'তোমার মায়ের নাম কী?', 'আমার মায়ের নাম (শিক্ষার্থীর মায়ের নাম)।'],
+      [31, "What's your father's name?", "My father's name is (student's father's name).", 'তোমার বাবার নাম কী?', 'আমার বাবার নাম (শিক্ষার্থীর বাবার নাম)।'],
+      [32, 'What kind of animal is the cow?', 'The cow is a domestic animal.', 'গরু কেমন প্রাণী?', 'গরু একটি গৃহপালিত প্রাণী।'],
+      [33, 'What kind of bird is the hen?', 'The hen is a domestic bird.', 'মুরগি কেমন পাখি?', 'মুরগি একটি গৃহপালিত পাখি।'],
+      [34, 'What does the cow give us?', 'The cow gives us milk.', 'গরু আমাদের কী দেয়?', 'গরু আমাদের দুধ দেয়।'],
+      [35, 'What does the hen give us?', 'The hen gives us eggs.', 'মুরগি আমাদের কী দেয়?', 'মুরগি আমাদের ডিম দেয়।'],
+      [36, 'Where is the pond?', 'The pond is in a village.', 'পুকুরটি কোথায়?', 'পুকুরটি একটি গ্রামে।']
+    ];
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderWords() {
+      const grid = document.getElementById('wordGrid');
+      document.getElementById('wordCount').textContent = `${wordsData.length} words`;
+      grid.innerHTML = wordsData.map(([en, bn]) => `
+        <div class="word-card">
+          <div class="word-top">
+            <span class="word-en">${escapeAttr(en)}</span>
+            <button class="speak-btn" onclick="speakText('${escapeAttr(en)}', 'en-US')" title="Pronounce word">🔊 Listen</button>
+          </div>
+          <div class="word-bn answer-block">${escapeAttr(bn)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderSentences() {
+      const list = document.getElementById('sentenceList');
+      document.getElementById('sentenceCount').textContent = `${sentencesData.length} items`;
+      list.innerHTML = sentencesData.map(([w, s]) => `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-title">${escapeAttr(w)}</div>
+            <div class="item-sub answer-block">${escapeAttr(s)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn" onclick="speakText('${escapeAttr(w.split('(')[0].split(',')[0].trim())}', 'en-US')">🔊 Word</button>
+            <button class="speak-btn answer-block" onclick="speakText('${escapeAttr(s)}', 'en-US')">🔊 Sentence</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderGaps() {
+      const list = document.getElementById('gapList');
+      list.innerHTML = gapsData.map(([num, text, ans]) => `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-title">${num}. ${escapeAttr(text)}</div>
+            <div class="answer-block" style="margin-top:0.35rem;">
+              <span class="gap-answer-box">Ans: ${escapeAttr(ans)}</span>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn" onclick="speakText('${escapeAttr(text.replace(/-+/g, 'blank'))}', 'en-US')">🔊 Listen</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPunctuation() {
+      const list = document.getElementById('puncList');
+      list.innerHTML = punctuationData.map(([num, ques, ans]) => `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-sub"><strong>${num}.</strong> ${escapeAttr(ques)}</div>
+            <div class="item-title answer-block" style="margin-top:0.3rem; color: var(--primary);"><strong>Ans:</strong> ${escapeAttr(ans)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn answer-block" onclick="speakText('${escapeAttr(ans)}', 'en-US')">🔊 Listen</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTranslations() {
+      const list = document.getElementById('transList');
+      list.innerHTML = translateData.map(([num, en, bn]) => `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-title">${num}. ${escapeAttr(en)}</div>
+            <div class="item-bn answer-block">${escapeAttr(bn)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn" onclick="speakText('${escapeAttr(en)}', 'en-US')">🔊 Listen</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTranslationsEn() {
+      const list = document.getElementById('transEnList');
+      list.innerHTML = translateData.map(([num, en, bn]) => `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-bn" style="margin-top:0; font-size:1.03rem;">${num}. ${escapeAttr(bn)}</div>
+            <div class="item-title answer-block" style="margin-top:0.25rem;">${escapeAttr(en)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn answer-block" onclick="speakText('${escapeAttr(en)}', 'en-US')">🔊 Listen</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderQA() {
+      const list = document.getElementById('qaList');
+      list.innerHTML = qaData.map(([num, ques, ans, quesBn, ansBn]) => `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-title">${num}. ${escapeAttr(ques)}</div>
+            <div class="item-bn" style="font-size:0.93rem; font-weight:500; margin-top:0.1rem;">${escapeAttr(quesBn)}</div>
+            <div class="item-sub answer-block" style="margin-top:0.35rem;"><strong>Ans:</strong> ${escapeAttr(ans)}</div>
+            <div class="item-bn answer-block" style="font-size:0.93rem; margin-top:0.1rem;"><strong>উত্তর:</strong> ${escapeAttr(ansBn)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn" onclick="speakText('${escapeAttr(ques)}', 'en-US')">🔊 Q</button>
+            <button class="speak-btn answer-block" onclick="speakText('${escapeAttr(ans.replace(/-+/g, 'blank'))}', 'en-US')">🔊 Ans</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Initial Render
+    renderWords();
+    renderSentences();
+    renderGaps();
+    renderPunctuation();
+    renderTranslations();
+    renderTranslationsEn();
+    renderQA();
+  </script>
+</body>
+</html>
