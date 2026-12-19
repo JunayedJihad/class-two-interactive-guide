@@ -1273,6 +1273,12 @@
     // =========================================================================
     // RENDER FUNCTIONS
     // =========================================================================
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-speak]');
+      if (!btn) return;
+      speakText(btn.dataset.speak, btn.dataset.lang || 'en-US');
+    });
+
     function renderWords() {
       const grid = document.getElementById('wordGrid');
       document.getElementById('wordCount').textContent = `${wordsData.length} words`;
@@ -1280,7 +1286,7 @@
         <div class="word-card">
           <div class="word-top">
             <span class="word-en">${escapeAttr(en)}</span>
-            <button class="speak-btn" onclick="speakText('${escapeAttr(en)}', 'en-US')" title="Pronounce word">🔊 Listen</button>
+            <button class="speak-btn" data-speak="${escapeAttr(en)}" data-lang="en-US" title="Pronounce word">🔊 Listen</button>
           </div>
           <div class="word-bn answer-block">${escapeAttr(bn)}</div>
         </div>
@@ -1297,8 +1303,8 @@
             <div class="item-sub answer-block">${escapeAttr(s)}</div>
           </div>
           <div class="item-actions">
-            <button class="speak-btn" onclick="speakText('${escapeAttr(w.split('(')[0].split(',')[0].trim())}', 'en-US')">🔊 Word</button>
-            <button class="speak-btn answer-block" onclick="speakText('${escapeAttr(s)}', 'en-US')">🔊 Sentence</button>
+            <button class="speak-btn" data-speak="${escapeAttr(w.split('(')[0].split(',')[0].trim())}" data-lang="en-US">🔊 Word</button>
+            <button class="speak-btn answer-block" data-speak="${escapeAttr(s)}" data-lang="en-US">🔊 Sentence</button>
           </div>
         </div>
       `).join('');
@@ -1306,7 +1312,9 @@
 
     function renderGaps() {
       const list = document.getElementById('gapList');
-      list.innerHTML = gapsData.map(([num, text, ans]) => `
+      list.innerHTML = gapsData.map(([num, text, ans]) => {
+        const fullSentence = text.replace(/-+/g, ans);
+        return `
         <div class="item-card">
           <div class="item-content">
             <div class="item-title">${num}. ${escapeAttr(text)}</div>
@@ -1315,10 +1323,94 @@
             </div>
           </div>
           <div class="item-actions">
-            <button class="speak-btn" onclick="speakText('${escapeAttr(text.replace(/-+/g, 'blank'))}', 'en-US')">🔊 Listen</button>
+            <button class="speak-btn answer-block" data-speak="${escapeAttr(fullSentence)}" data-lang="en-US">🔊 Listen</button>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function renderPunctuation() {
+      const list = document.getElementById('puncList');
+      list.innerHTML = punctuationData.map(([num, ques, ans]) => `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-sub"><strong>${num}.</strong> ${escapeAttr(ques)}</div>
+            <div class="item-title answer-block" style="margin-top:0.3rem; color: var(--primary);"><strong>Ans:</strong> ${escapeAttr(ans)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn answer-block" data-speak="${escapeAttr(ans)}" data-lang="en-US">🔊 Listen</button>
           </div>
         </div>
       `).join('');
+    }
+
+    function renderTranslations() {
+      const list = document.getElementById('transList');
+      list.innerHTML = translateData.map(([num, en, bn]) => `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-title">${num}. ${escapeAttr(en)}</div>
+            <div class="item-bn answer-block">${escapeAttr(bn)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn" data-speak="${escapeAttr(en)}" data-lang="en-US">🔊 Listen</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTranslationsEn() {
+      const list = document.getElementById('transEnList');
+      list.innerHTML = translateData.map(([num, en, bn]) => `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-bn" style="margin-top:0; font-size:1.03rem;">${num}. ${escapeAttr(bn)}</div>
+            <div class="item-title answer-block" style="margin-top:0.25rem;">${escapeAttr(en)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn answer-block" data-speak="${escapeAttr(en)}" data-lang="en-US">🔊 Listen</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderQA() {
+      const list = document.getElementById('qaList');
+      list.innerHTML = qaData.map(([num, ques, ans, quesBn, ansBn]) => `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-title">${num}. ${escapeAttr(ques)}</div>
+            <div class="item-bn" style="font-size:0.93rem; font-weight:500; margin-top:0.1rem;">${escapeAttr(quesBn)}</div>
+            <div class="item-sub answer-block" style="margin-top:0.35rem;"><strong>Ans:</strong> ${escapeAttr(ans)}</div>
+            <div class="item-bn answer-block" style="font-size:0.93rem; margin-top:0.1rem;"><strong>উত্তর:</strong> ${escapeAttr(ansBn)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn" data-speak="${escapeAttr(ques)}" data-lang="en-US">🔊 Q</button>
+            <button class="speak-btn answer-block" data-speak="${escapeAttr(ans.replace(/-+/g, 'blank'))}" data-lang="en-US">🔊 Ans</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderGaps() {
+      const list = document.getElementById('gapList');
+      list.innerHTML = gapsData.map(([num, text, ans]) => {
+        const fullSentence = text.replace(/-+/g, ans);
+        return `
+        <div class="item-card">
+          <div class="item-content">
+            <div class="item-title">${num}. ${escapeAttr(text)}</div>
+            <div class="answer-block" style="margin-top:0.35rem;">
+              <span class="gap-answer-box">Ans: ${escapeAttr(ans)}</span>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="speak-btn answer-block" onclick="speakText('${escapeAttr(fullSentence)}', 'en-US')">🔊 Listen</button>
+          </div>
+        </div>
+      `;
+      }).join('');
     }
 
     function renderPunctuation() {
@@ -1344,9 +1436,6 @@
             <div class="item-title">${num}. ${escapeAttr(en)}</div>
             <div class="item-bn answer-block">${escapeAttr(bn)}</div>
           </div>
-          <div class="item-actions">
-            <button class="speak-btn" onclick="speakText('${escapeAttr(en)}', 'en-US')">🔊 Listen</button>
-          </div>
         </div>
       `).join('');
     }
@@ -1358,9 +1447,6 @@
           <div class="item-content">
             <div class="item-bn" style="margin-top:0; font-size:1.03rem;">${num}. ${escapeAttr(bn)}</div>
             <div class="item-title answer-block" style="margin-top:0.25rem;">${escapeAttr(en)}</div>
-          </div>
-          <div class="item-actions">
-            <button class="speak-btn answer-block" onclick="speakText('${escapeAttr(en)}', 'en-US')">🔊 Listen</button>
           </div>
         </div>
       `).join('');
@@ -1377,8 +1463,8 @@
             <div class="item-bn answer-block" style="font-size:0.93rem; margin-top:0.1rem;"><strong>উত্তর:</strong> ${escapeAttr(ansBn)}</div>
           </div>
           <div class="item-actions">
-            <button class="speak-btn" onclick="speakText('${escapeAttr(ques)}', 'en-US')">🔊 Q</button>
-            <button class="speak-btn answer-block" onclick="speakText('${escapeAttr(ans.replace(/-+/g, 'blank'))}', 'en-US')">🔊 Ans</button>
+            <button class="speak-btn" data-speak="${escapeAttr(ques)}" data-lang="en-US">🔊 Q</button>
+            <button class="speak-btn answer-block" data-speak="${escapeAttr(ans.replace(/-+/g, 'blank'))}" data-lang="en-US">🔊 Ans</button>
           </div>
         </div>
       `).join('');
